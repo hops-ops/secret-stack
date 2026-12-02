@@ -117,3 +117,17 @@ make test        # run KCL unit tests
 hops config install --path xrs/stacks/aws/secret
 kubectl apply -f local/secretstack.yaml
 ```
+
+## Externally managed pod identity
+
+To use an existing EKS association, keep the role and association under their current owner and configure the stack when creating the claim.
+
+```yaml
+spec:
+  aws:
+    managePodIdentity: false
+```
+
+The default is true. Before changing an existing claim to false, transfer ownership of any composed identity you intend to retain. Crossplane removes resources omitted from the desired composition, and their management policies govern external deletion.
+
+Use `spec.chartVersion` to pin the installed ESO chart during adoption, then test a chart upgrade independently.

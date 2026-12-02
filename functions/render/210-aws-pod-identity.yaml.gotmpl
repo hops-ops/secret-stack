@@ -4,7 +4,7 @@
 # Only rendered when backend=aws.
 #
 
-{{- if $state.aws.enabled }}
+{{- if and $state.aws.enabled $state.aws.managePodIdentity }}
 
 ---
 apiVersion: aws.hops.ops.com.ai/v1alpha1

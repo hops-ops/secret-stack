@@ -357,6 +357,38 @@ _items = [
         }
     }
 
+    metav1alpha1.CompositionTest {
+        metadata.name = "externally-managed-identity"
+        spec = {
+            compositionPath = "apis/secretstacks/composition.yaml"
+            xrdPath = "apis/secretstacks/definition.yaml"
+            xrPath = "examples/secretstacks/external-identity.yaml"
+            timeoutSeconds = 60
+            validate = False
+            observedResources = [{
+                apiVersion = "helm.m.crossplane.io/v1beta1"
+                kind = "Release"
+                metadata.name = "external-secrets"
+                metadata.namespace = "default"
+                metadata.annotations = {"crossplane.io/composition-resource-name" = "helm-external-secrets"}
+                status.conditions = [{type = "Ready", status = "True"}]
+            }]
+            assertResources = [
+                {
+                    apiVersion = "helm.m.crossplane.io/v1beta1"
+                    kind = "Release"
+                    metadata.name = "external-secrets"
+                    spec.forProvider.chart.version = "2.2.0"
+                }
+                {
+                    apiVersion = "hops.ops.com.ai/v1alpha1"
+                    kind = "SecretStack"
+                    metadata.name = "existing"
+                    status.conditions = [{type = "Ready", status = "True"}]
+                }
+            ]
+        }
+    }
 ]
 
 items = _items

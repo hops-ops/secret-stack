@@ -104,6 +104,7 @@
   "labels" $labels
   "backend" $backend
   "helm" (dict
+    "chartVersion" ($spec.chartVersion | default "")
     "providerConfigRef" $helmProviderConfigRef
     "releaseName" ($spec.name | default "external-secrets")
     "namespace" $namespace
@@ -112,6 +113,7 @@
   )
   "kubernetesProviderConfigRef" $k8sProviderConfigRef
   "aws" (dict
+    "managePodIdentity" (dig "managePodIdentity" true $aws)
     "enabled" $awsEnabled
     "region" $awsRegion
     "providerConfigRef" $awsProviderConfigRef

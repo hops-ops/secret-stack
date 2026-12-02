@@ -97,6 +97,10 @@ spec:
                 description: external-secrets Helm values merged with defaults.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
+              chartVersion:
+                description: Pin the External Secrets Operator Helm chart version during import or a staged upgrade. Defaults to the version bundled with this stack.
+                type: string
+                minLength: 1
               overrideAllValues:
                 description: external-secrets Helm values that replace all defaults.
                 type: object
@@ -121,6 +125,10 @@ spec:
                 description: AWS configuration. Required when backend=aws (region).
                 type: object
                 properties:
+                  managePodIdentity:
+                    description: Manage the IAM role and EKS association for the service account. Set false when identity is managed separately.
+                    type: boolean
+                    default: true
                   region:
                     description: AWS region for the EKS cluster and Secrets Manager.
                     type: string
