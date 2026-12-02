@@ -384,7 +384,11 @@ _items = [
                     apiVersion = "hops.ops.com.ai/v1alpha1"
                     kind = "SecretStack"
                     metadata.name = "existing"
-                    status.conditions = [{type = "Ready", status = "True"}]
+                    spec.crossplane.resourceRefs = [{
+                        apiVersion = "helm.m.crossplane.io/v1beta1"
+                        kind = "Release"
+                        name = "external-secrets"
+                    }]
                 }
             ]
         }
