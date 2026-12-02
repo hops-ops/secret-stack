@@ -125,10 +125,58 @@ spec:
                 description: AWS configuration. Required when backend=aws (region).
                 type: object
                 properties:
-                  managePodIdentity:
-                    description: Manage the IAM role and EKS association for the service account. Set false when identity is managed separately.
-                    type: boolean
-                    default: true
+                  podIdentity:
+                    type: object
+                    description: Import and policy settings for the composed PodIdentity. Omitted policies retain the stack defaults.
+                    properties:
+                      name:
+                        type: string
+                        minLength: 1
+                        maxLength: 253
+                        pattern: '^[a-z0-9]([-a-z0-9]*[a-z0-9])?([.][a-z0-9]([-a-z0-9]*[a-z0-9])?)*$'
+                        description: Name of the PodIdentity composite in the stack namespace.
+                      role:
+                        type: object
+                        required: [externalName]
+                        properties:
+                          externalName:
+                            type: string
+                            minLength: 1
+                            description: Existing IAM role name, as recorded on the Role managed resource.
+                      association:
+                        type: object
+                        required: [externalName]
+                        properties:
+                          externalName:
+                            type: string
+                            minLength: 1
+                            description: Existing EKS Pod Identity association ID for this cluster and service account.
+                      managementPolicies:
+                        type: array
+                        minItems: 1
+                        description: Management actions for the identity leaves. Defaults to the stack management policies.
+                        items:
+                          type: string
+                          enum: ["*", Observe, Create, Update, Delete, LateInitialize]
+                      inlinePolicy:
+                        type: array
+                        description: Complete replacement for the default IAM inline policies, including an explicit empty list.
+                        items:
+                          type: object
+                          required: [name, policy]
+                          properties:
+                            name:
+                              type: string
+                              minLength: 1
+                            policy:
+                              type: string
+                              minLength: 1
+                      managedPolicyArns:
+                        type: array
+                        description: Complete replacement for the default IAM managed policy ARNs, including an explicit empty list.
+                        items:
+                          type: string
+                          minLength: 1
                   region:
                     description: AWS region for the EKS cluster and Secrets Manager.
                     type: string

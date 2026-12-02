@@ -28,7 +28,7 @@ jobs:
       examples: |
         [
           { "example": "examples/secretstacks/minimal.yaml" },
-          { "example": "examples/secretstacks/external-identity.yaml" },
+          { "example": "examples/secretstacks/import-identity.yaml" },
           { "example": "examples/secretstacks/standard.yaml" },
           { "example": "examples/secretstacks/vault.yaml" },
           { "example": "examples/secretstacks/vault-external.yaml" },

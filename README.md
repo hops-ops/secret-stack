@@ -118,16 +118,8 @@ hops config install --path xrs/stacks/aws/secret
 kubectl apply -f local/secretstack.yaml
 ```
 
-## Externally managed pod identity
+## Import an existing pod identity
 
-To use an existing EKS association, keep the role and association under their current owner and configure the stack when creating the claim.
+Use `spec.aws.podIdentity` to set the existing PodIdentity composite name, IAM role name and EKS association ID. Start with identity management policies set to Observe. Supply the complete inline policies and managed policy ARNs that the role should have when you enable Update. An explicit empty list replaces that policy set. Omitting either list retains the stack's defaults. Pin the current controller chart with `spec.chartVersion` to test the chart upgrade separately.
 
-```yaml
-spec:
-  aws:
-    managePodIdentity: false
-```
-
-The default is true. Before changing an existing claim to false, transfer ownership of any composed identity you intend to retain. Crossplane removes resources omitted from the desired composition, and their management policies govern external deletion.
-
-Use `spec.chartVersion` to pin the installed ESO chart during adoption, then test a chart upgrade independently.
+Match the cluster, namespace and service account to the existing association. Transfer the existing writer before enabling updates and verify the same role and association IDs after reconciliation. The stack keeps managing its PodIdentity and its deletion dependency. [Import example](examples/secretstacks/import-identity.yaml)

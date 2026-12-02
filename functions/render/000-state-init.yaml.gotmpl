@@ -113,7 +113,7 @@
   )
   "kubernetesProviderConfigRef" $k8sProviderConfigRef
   "aws" (dict
-    "managePodIdentity" (dig "managePodIdentity" true $aws)
+    "podIdentity" ($aws.podIdentity | default dict)
     "enabled" $awsEnabled
     "region" $awsRegion
     "providerConfigRef" $awsProviderConfigRef
@@ -148,7 +148,7 @@
     "name" ($secretStoreSpec.name | default "default")
   )
   "podIdentity" (dict
-    "name" (printf "%s-external-secrets" $name)
+    "name" (dig "podIdentity" "name" (printf "%s-external-secrets" $name) $aws)
   )
   "serviceAccount" (dict
     "name" "external-secrets"

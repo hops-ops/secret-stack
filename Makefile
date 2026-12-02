@@ -25,7 +25,7 @@ generate-configuration:
 # Format: example_path::observed_resources_path (observed_resources_path is optional)
 EXAMPLES := \
     examples/secretstacks/minimal.yaml:: \
-    examples/secretstacks/external-identity.yaml:: \
+    examples/secretstacks/import-identity.yaml:: \
     examples/secretstacks/standard.yaml:: \
     examples/secretstacks/vault.yaml:: \
     examples/secretstacks/vault-external.yaml:: \

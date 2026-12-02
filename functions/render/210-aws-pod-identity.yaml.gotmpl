@@ -4,8 +4,9 @@
 # Only rendered when backend=aws.
 #
 
-{{- if and $state.aws.enabled $state.aws.managePodIdentity }}
+{{- if $state.aws.enabled }}
 
+{{- $identity := $state.aws.podIdentity }}
 ---
 apiVersion: aws.hops.ops.com.ai/v1alpha1
 kind: PodIdentity
@@ -15,7 +16,7 @@ metadata:
     {{ setResourceNameAnnotation "pod-identity" }}
   labels: {{ $state.labels | toJson }}
 spec:
-  managementPolicies: {{ $state.managementPolicies | toJson }}
+  managementPolicies: {{ dig "managementPolicies" $state.managementPolicies $identity | toJson }}
   clusterName: {{ $state.clusterName }}
   region: {{ $state.aws.region }}
   providerConfigRef:
@@ -27,9 +28,24 @@ spec:
   {{- if $state.aws.permissionsBoundaryArn }}
   permissionsBoundaryArn: {{ $state.aws.permissionsBoundaryArn }}
   {{- end }}
+  {{- with $identity.role }}
+  role:
+    externalName: {{ .externalName | quote }}
+  roleNameOverride: {{ .externalName | quote }}
+  {{- end }}
+  {{- with $identity.association }}
+  association:
+    externalName: {{ .externalName | quote }}
+  {{- end }}
   serviceAccount:
     name: {{ $state.serviceAccount.name }}
     namespace: {{ $state.serviceAccount.namespace }}
+  {{- if hasKey $identity "managedPolicyArns" }}
+  managedPolicyArns: {{ $identity.managedPolicyArns | toJson }}
+  {{- end }}
+  {{- if hasKey $identity "inlinePolicy" }}
+  inlinePolicy: {{ $identity.inlinePolicy | toJson }}
+  {{- else }}
   inlinePolicy:
     - name: external-secrets
       policy: |
@@ -71,6 +87,7 @@ spec:
             }
           ]
         }
+  {{- end }}
   tags: {{ $state.aws.tags | toJson }}
 
 # Usage: Protect PodIdentity from deletion until Helm release is deleted

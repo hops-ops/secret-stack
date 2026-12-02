@@ -1,0 +1,25 @@
+apiVersion: hops.ops.com.ai/v1alpha1
+kind: SecretStack
+metadata:
+  name: existing
+  namespace: default
+spec:
+  clusterName: example
+  aws:
+    region: us-east-2
+    podIdentity:
+      name: existing-controller
+      role:
+        externalName: example-controller
+      association:
+        externalName: a-0123456789abcdef0
+      managementPolicies:
+      - Observe
+      inlinePolicy: []
+      managedPolicyArns: []
+  backend: aws
+  secretStore:
+    enabled: false
+  chartVersion: 2.2.0
+  managementPolicies:
+  - Observe

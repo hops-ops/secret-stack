@@ -358,37 +358,32 @@ _items = [
     }
 
     metav1alpha1.CompositionTest {
-        metadata.name = "externally-managed-identity"
+        metadata.name = "import-existing-identity"
         spec = {
             compositionPath = "apis/secretstacks/composition.yaml"
             xrdPath = "apis/secretstacks/definition.yaml"
-            xrPath = "examples/secretstacks/external-identity.yaml"
+            xrPath = "examples/secretstacks/import-identity.yaml"
             timeoutSeconds = 60
             validate = False
-            observedResources = [{
-                apiVersion = "helm.m.crossplane.io/v1beta1"
-                kind = "Release"
-                metadata.name = "external-secrets"
-                metadata.namespace = "default"
-                metadata.annotations = {"crossplane.io/composition-resource-name" = "helm-external-secrets"}
-                status.conditions = [{type = "Ready", status = "True"}]
-            }]
             assertResources = [
+                {
+                    apiVersion = "aws.hops.ops.com.ai/v1alpha1"
+                    kind = "PodIdentity"
+                    metadata.name = "existing-controller"
+                    spec = {
+                        managementPolicies = ["Observe"]
+                        roleNameOverride = "example-controller"
+                        role.externalName = "example-controller"
+                        association.externalName = "a-0123456789abcdef0"
+                        inlinePolicy = []
+                        managedPolicyArns = []
+                    }
+                }
                 {
                     apiVersion = "helm.m.crossplane.io/v1beta1"
                     kind = "Release"
                     metadata.name = "external-secrets"
                     spec.forProvider.chart.version = "2.2.0"
-                }
-                {
-                    apiVersion = "hops.ops.com.ai/v1alpha1"
-                    kind = "SecretStack"
-                    metadata.name = "existing"
-                    spec.crossplane.resourceRefs = [{
-                        apiVersion = "helm.m.crossplane.io/v1beta1"
-                        kind = "Release"
-                        name = "external-secrets"
-                    }]
                 }
             ]
         }
