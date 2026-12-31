@@ -56,12 +56,13 @@
       "semanticCommitScope": "deps"
     },
     {
-      "description": "Use feat(deps): commit prefix for other Crossplane packages from Docker registries",
+      "description": "Use feat(deps): commit prefix for runtime packages and Helm charts",
       "matchManagers": [
         "custom.regex"
       ],
       "matchDatasources": [
-        "docker"
+        "docker",
+        "helm"
       ],
       "semanticCommitType": "feat",
       "semanticCommitScope": "deps"
