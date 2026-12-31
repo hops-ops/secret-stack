@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - 'renovate.json'
       - '.github/workflows/on-push-main.yaml'
       - '.github/workflows/on-version-tagged.yaml'
       - '.gitops/**'
