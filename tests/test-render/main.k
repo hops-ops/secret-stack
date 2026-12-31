@@ -35,6 +35,7 @@ _items = [
                     metadata.name = "external-secrets"
                     spec.forProvider = {
                         chart.name = "external-secrets"
+                        chart.version = "3.0.0"
                     }
                 }
                 {
